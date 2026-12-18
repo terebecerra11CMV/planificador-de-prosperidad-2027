@@ -1,0 +1,8 @@
+{
+  "name": "planificador-prosperidad-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Planificador Numerologico de Prosperidad 2027 con enlaces personales (Tere Becerra Huerta)",
+  "engines": { "node": ">=18" },
+  "scripts": { "dev": "node dev-server.js" }
+}

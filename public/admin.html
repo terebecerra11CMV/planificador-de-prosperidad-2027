@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de enlaces · Planificador de Prosperidad 2027</title>
+<meta name="theme-color" content="#5b3b73">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..700;1,6..96,500..700&family=Figtree:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { padding: 18px 14px 60px; }
+  .adm { max-width: 980px; margin: 0 auto; display: grid; gap: 18px; }
+  .adm-h { display: flex; align-items: center; gap: 14px; justify-content: space-between; flex-wrap: wrap; background: rgba(255,255,255,.94); border-radius: 26px; padding: 16px 20px; box-shadow: var(--card-sh); }
+  .adm-h b { display: block; font: 800 11px/1.2 var(--sans); letter-spacing: .15em; text-transform: uppercase; color: var(--gold-d); }
+  .adm-h h1 { font: 600 28px/1.1 var(--serif); font-optical-sizing: none; font-variation-settings: "opsz" 30; color: var(--purple); margin: 2px 0 0; }
+  .adm-h .tools { display: flex; gap: 10px; align-items: center; }
+  .pnl { background: rgba(255,255,255,.94); border-radius: 26px; padding: 22px 20px; box-shadow: var(--card-sh); display: grid; gap: 16px; }
+  .pnl h2 { font: 600 24px/1.2 var(--serif); font-optical-sizing: none; font-variation-settings: "opsz" 30; color: var(--purple-d); margin: 0; }
+  .pnl .sub { margin: -8px 0 0; color: var(--muted); font-size: 15px; }
+  .f3 { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .f3 { grid-template-columns: 1.4fr 1fr; } }
+  .bday { display: grid; grid-template-columns: 70px 1fr 90px; gap: 12px; }
+  .fila { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .listado { display: grid; gap: 12px; }
+  .lk { background: #fff; border: 1px solid var(--card-b); border-radius: 20px; padding: 16px 16px 14px; box-shadow: var(--card-sh); display: grid; gap: 10px; }
+  .lk.off { background: #f7f3f8; }
+  .lk h3 { margin: 0; font: 700 19px/1.25 var(--sans); color: var(--ink); }
+  .lk .meta { font-size: 14px; color: var(--muted); font-weight: 600; display: flex; gap: 4px 14px; flex-wrap: wrap; }
+  .chip { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; font: 800 11.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+  .chip.on { background: #dcebd6; color: var(--sage-d); } .chip.off { background: #ece4f0; color: var(--muted); } .chip.bl { background: #f8d9d9; color: #8a2c2c; } .chip.rs { background: var(--gold-t); color: var(--gold-d); }
+  .btn.sm { min-height: 40px; padding: 0 14px; font-size: 14.5px; }
+  .btn.warn { border-color: #e2b6b6; color: #8a2c2c; background: #fff; }
+  .nuevo { background: linear-gradient(150deg, #e7dcf5, #f6e7f0 60%, #f8ecd0); border: 1px solid #fff; border-radius: 22px; padding: 18px; display: grid; gap: 12px; }
+  .nuevo .url { font: 700 15px/1.4 var(--sans); background: #fff; border-radius: 14px; padding: 12px 14px; word-break: break-all; color: var(--purple-d); }
+  .msg { white-space: pre-wrap; font-size: 15px; line-height: 1.5; background: #fff; border-radius: 14px; padding: 12px 14px; color: var(--ink); }
+  .aviso { font-weight: 700; padding: 12px 14px; border-radius: 14px; background: #fff7e0; color: #5a4310; }
+  .aviso.mal { background: #fbe3e3; color: #7a2323; }
+  .vacio { color: var(--muted); text-align: center; padding: 22px 6px; }
+  .login { max-width: 460px; margin: 8vh auto 0; }
+  [hidden] { display: none !important; }
+  .busca { max-width: 360px; }
+</style>
+</head>
+<body>
+<div class="adm">
+  <header class="adm-h"><div><b>Tere Becerra Huerta</b><h1>Panel de enlaces</h1></div><div class="tools" id="tools" hidden><span class="chip rs" id="total"></span><button type="button" class="btn ghost sm" id="salir">Salir</button></div></header>
+
+  <section class="pnl login" id="login">
+    <h2>Entra con tu clave</h2>
+    <p class="sub">Es la clave de administradora que pusiste en Vercel (ADMIN_KEY).</p>
+    <div class="fld"><label class="lab" for="clave">Tu clave</label><input class="line" id="clave" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    <p class="err" id="login-err" role="alert"></p>
+    <button type="button" class="btn xl block" id="entrar">Entrar</button>
+  </section>
+
+  <div id="panel" hidden style="display:grid;gap:18px">
+    <section class="pnl">
+      <h2>Crear un enlace nuevo</h2>
+      <p class="sub">Escribe el nombre y la fecha de nacimiento de la persona, tal como quieres registrarlos. Ese enlace solo abrirá con esos mismos datos.</p>
+      <div class="f3">
+        <div class="fld"><label class="lab" for="n-nombre">Nombre completo</label><input class="line" id="n-nombre" type="text" autocapitalize="words" placeholder="Como aparece en sus papeles"></div>
+        <div><span class="lab">Fecha de nacimiento</span>
+          <div class="bday">
+            <input class="line" id="n-d" type="text" inputmode="numeric" maxlength="2" placeholder="Día" aria-label="Día">
+            <select class="line" id="n-m" aria-label="Mes"></select>
+            <input class="line" id="n-y" type="text" inputmode="numeric" maxlength="4" placeholder="Año" aria-label="Año">
+          </div>
+        </div>
+      </div>
+      <div class="f3">
+        <div class="fld"><label class="lab" for="n-apodo">Cómo le dices (opcional)</label><input class="line" id="n-apodo" type="text" maxlength="40" placeholder="Su nombre o apodo. Ella podrá cambiarlo"></div>
+      </div>
+      <div class="f3">
+        <div class="fld"><label class="lab" for="n-ini">Mes en que empieza su plan de 90 días</label><select class="line" id="n-ini"></select></div>
+        <div class="fld"><label class="lab" for="n-nota">Nota solo para ti (opcional)</label><input class="line" id="n-nota" type="text" maxlength="200" placeholder="Por ejemplo: compró el 18 de diciembre"></div>
+      </div>
+      <p class="err" id="n-err" role="alert"></p>
+      <button type="button" class="btn xl block" id="crear">Crear enlace</button>
+      <div class="nuevo" id="nuevo" hidden>
+        <b style="font:800 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--purple)">Enlace listo para enviar</b>
+        <div class="url" id="nuevo-url"></div>
+        <div class="msg" id="nuevo-msg"></div>
+        <div class="fila"><button type="button" class="btn sm" id="c-url">Copiar enlace</button><button type="button" class="btn ghost sm" id="c-msg">Copiar mensaje para WhatsApp</button></div>
+        <p class="hint" style="margin:0">Guarda este enlace: la persona entra con su nombre y su fecha. Más abajo, en la lista, lo encuentras siempre.</p>
+      </div>
+    </section>
+
+    <section class="pnl">
+      <h2>Mis enlaces</h2>
+      <input class="line busca" id="busca" type="search" placeholder="Buscar por nombre o nota" aria-label="Buscar">
+      <div class="listado" id="lista"></div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let clave = ''; let datos = [];
+try { clave = sessionStorage.getItem('pp27admin') || ''; } catch (e) { /* */ }
+
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); }
+async function api(accion, extra) {
+  const r = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-key': clave }, body: JSON.stringify(Object.assign({ accion }, extra)) });
+  let j = {}; try { j = await r.json(); } catch (e) { /* */ }
+  return { ok: r.ok, status: r.status, j };
+}
+const enlace = (t) => location.origin + '/?t=' + t;
+const fechaTxt = (r) => `${String(r.d).padStart(2, '0')}/${String(r.m).padStart(2, '0')}/${r.y}`;
+function mensaje(r) {
+  const nom = (r.apodo || '').trim() || r.nombre.split(' ')[0];
+  return `Bendecida ${nom} 🙏\n\nAquí está tu Planificador Numerológico de Prosperidad 2027, hecho para ti:\n${enlace(r.t)}\n\nAl abrirlo te pedirá tu nombre completo y tu fecha de nacimiento, tal como me los diste. Después podrás elegir cómo quieres que te llame.\n\nPuedes volver las veces que quieras con el mismo enlace, desde tu celular o tu computadora. Lo que escribas se guarda y puedes descargarlo en PDF.\n\nEl enlace es personal: solo abre con tus datos.\n\nUn abrazo,\nTere Becerra Huerta`;
+}
+async function copiar(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (x) { /* */ } a.remove(); }
+  toast('Copiado.');
+}
+function hace(ts) {
+  if (!ts) return 'aún no ha entrado';
+  const s = Math.max(1, Math.round((Date.now() - ts) / 1000));
+  if (s < 90) return 'hace un momento'; if (s < 3600) return `hace ${Math.round(s / 60)} min`;
+  if (s < 86400) return `hace ${Math.round(s / 3600)} h`; const d = Math.round(s / 86400);
+  return d === 1 ? 'ayer' : `hace ${d} días`;
+}
+function llenaSelects() {
+  $('#n-m').innerHTML = '<option value="">Mes</option>' + MESES.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
+  $('#n-ini').innerHTML = MESES.slice(0, 10).map((m, i) => `<option value="${i + 1}">${m} 2027</option>`).join('');
+}
+function pinta() {
+  const q = ($('#busca').value || '').toLowerCase();
+  const l = datos.filter((r) => !q || (r.nombre + ' ' + r.nota).toLowerCase().includes(q));
+  $('#total').textContent = datos.length + (datos.length === 1 ? ' enlace' : ' enlaces');
+  $('#lista').innerHTML = l.length ? l.map((r) => `
+    <article class="lk${r.activo ? '' : ' off'}" data-t="${r.t}">
+      <div class="fila" style="justify-content:space-between"><h3>${esc(r.nombre)}</h3>
+        <span>${r.bloqueado ? '<span class="chip bl">Bloqueado por intentos</span>' : r.activo ? '<span class="chip on">Activo</span>' : '<span class="chip off">En pausa</span>'}</span></div>
+      <div class="meta"><span>Nació: ${fechaTxt(r)}</span><span>Plan inicia: ${MESES[r.ini - 1]}</span><span>Entró ${r.accesos} ${r.accesos === 1 ? 'vez' : 'veces'} · ${hace(r.ultimo)}</span>${r.conRespuestas ? '<span>Ya tiene respuestas guardadas</span>' : ''}${r.nota ? `<span>Nota: ${esc(r.nota)}</span>` : ''}</div>
+      <div class="fila">
+        <button type="button" class="btn sm" data-a="url">Copiar enlace</button>
+        <button type="button" class="btn ghost sm" data-a="msg">Copiar mensaje</button>
+        <button type="button" class="btn ghost sm" data-a="editar">Corregir datos</button>
+        <button type="button" class="btn ghost sm" data-a="${r.activo ? 'pausar' : 'activar'}">${r.activo ? 'Pausar' : 'Activar'}</button>
+        ${r.bloqueado ? '<button type="button" class="btn ghost sm" data-a="desbloquear">Desbloquear</button>' : ''}
+        <button type="button" class="btn warn sm" data-a="eliminar">Eliminar</button>
+      </div>
+    </article>`).join('') : `<p class="vacio">${datos.length ? 'No encontré ninguno con esa búsqueda.' : 'Todavía no has creado enlaces. Crea el primero arriba.'}</p>`;
+}
+async function carga() {
+  const r = await api('listar');
+  if (!r.ok) return r;
+  datos = r.j.lista || []; pinta(); return r;
+}
+async function entrar(c) {
+  clave = c; const r = await carga();
+  if (r.ok) { try { sessionStorage.setItem('pp27admin', clave); } catch (e) { /* */ } $('#login').hidden = true; $('#panel').hidden = false; $('#tools').hidden = false; return; }
+  clave = ''; try { sessionStorage.removeItem('pp27admin'); } catch (e) { /* */ }
+  $('#login').hidden = false; $('#panel').hidden = true; $('#tools').hidden = true;
+  $('#login-err').textContent = r.j.error === 'clave' ? 'Esa clave no es correcta.' : r.j.error === 'bloqueado' ? (r.j.detalle || 'Demasiados intentos. Espera unos minutos.') : r.j.error === 'config' ? (r.j.detalle || 'Falta configurar el servicio.') : 'No pude conectarme. Intenta otra vez.';
+}
+$('#entrar').onclick = () => entrar($('#clave').value);
+$('#clave').addEventListener('keydown', (e) => { if (e.key === 'Enter') entrar($('#clave').value); });
+$('#salir').onclick = () => { clave = ''; try { sessionStorage.removeItem('pp27admin'); } catch (e) { /* */ } location.reload(); };
+$('#busca').oninput = pinta;
+
+let ultimo = null;
+$('#crear').onclick = async () => {
+  const err = $('#n-err'); err.textContent = '';
+  const body = { nombre: $('#n-nombre').value, d: $('#n-d').value, m: $('#n-m').value, y: $('#n-y').value, ini: $('#n-ini').value, nota: $('#n-nota').value, apodo: $('#n-apodo').value };
+  if (!body.nombre.trim() || !body.d || !body.m || !body.y) { err.textContent = 'Escribe el nombre completo y la fecha de nacimiento.'; return; }
+  const b = $('#crear'); b.disabled = true;
+  const r = await api('crear', body); b.disabled = false;
+  if (!r.ok) { err.textContent = r.j.detalle || 'No se pudo crear el enlace.'; return; }
+  ultimo = { t: r.j.t, nombre: body.nombre.trim().replace(/\s+/g, ' '), apodo: body.apodo.trim() };
+  $('#nuevo-url').textContent = enlace(ultimo.t); $('#nuevo-msg').textContent = mensaje(ultimo); $('#nuevo').hidden = false;
+  ['n-nombre', 'n-d', 'n-y', 'n-nota', 'n-apodo'].forEach((i) => { $('#' + i).value = ''; }); $('#n-m').value = '';
+  $('#nuevo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  toast('Enlace creado.'); carga();
+};
+$('#c-url').onclick = () => ultimo && copiar(enlace(ultimo.t));
+$('#c-msg').onclick = () => ultimo && copiar(mensaje(ultimo));
+
+$('#lista').addEventListener('click', async (e) => {
+  const bt = e.target.closest('button[data-a]'); if (!bt) return;
+  const card = bt.closest('.lk'), t = card.dataset.t, r = datos.find((x) => x.t === t), a = bt.dataset.a;
+  if (a === 'url') return copiar(enlace(t));
+  if (a === 'msg') return copiar(mensaje(r));
+  if (a === 'pausar' || a === 'activar') { await api('estado', { t, activo: a === 'activar' }); toast(a === 'activar' ? 'Enlace activado.' : 'Enlace en pausa.'); return carga(); }
+  if (a === 'desbloquear') { await api('desbloquear', { t }); toast('Desbloqueado.'); return carga(); }
+  if (a === 'eliminar') {
+    if (!confirm(`¿Eliminar el enlace de ${r.nombre}? Se borran también sus respuestas y ya no podrá entrar. Esto no se puede deshacer.`)) return;
+    await api('eliminar', { t }); toast('Enlace eliminado.'); return carga();
+  }
+  if (a === 'editar') {
+    card.innerHTML = `<h3>Corregir datos de ${esc(r.nombre)}</h3>
+      <p class="hint" style="margin:0">Si cambias el nombre o la fecha, esa persona tendrá que volver a entrar con los datos nuevos. Sus respuestas se conservan.</p>
+      <div class="f3"><div class="fld"><label class="lab">Nombre completo</label><input class="line" data-f="nombre" value="${esc(r.nombre)}"></div>
+      <div><span class="lab">Fecha de nacimiento</span><div class="bday"><input class="line" data-f="d" inputmode="numeric" maxlength="2" value="${r.d}"><select class="line" data-f="m">${MESES.map((m, i) => `<option value="${i + 1}"${r.m === i + 1 ? ' selected' : ''}>${m}</option>`).join('')}</select><input class="line" data-f="y" inputmode="numeric" maxlength="4" value="${r.y}"></div></div></div>
+      <div class="f3"><div class="fld"><label class="lab">Mes en que empieza su plan</label><select class="line" data-f="ini">${MESES.slice(0, 10).map((m, i) => `<option value="${i + 1}"${r.ini === i + 1 ? ' selected' : ''}>${m} 2027</option>`).join('')}</select></div>
+      <div class="fld"><label class="lab">Cómo le dices</label><input class="line" data-f="apodo" value="${esc(r.apodo || '')}"></div>
+      <div class="fld"><label class="lab">Nota</label><input class="line" data-f="nota" value="${esc(r.nota)}"></div></div>
+      <p class="err" data-f="err" role="alert"></p>
+      <div class="fila"><button type="button" class="btn sm" data-a="guardar">Guardar</button><button type="button" class="btn ghost sm" data-a="cancelar">Cancelar</button></div>`;
+    return;
+  }
+  if (a === 'cancelar') return pinta();
+  if (a === 'guardar') {
+    const g = (k) => card.querySelector(`[data-f=${k}]`).value;
+    const x = await api('editar', { t, nombre: g('nombre'), d: g('d'), m: g('m'), y: g('y'), ini: g('ini'), apodo: g('apodo'), nota: g('nota') });
+    if (!x.ok) { card.querySelector('[data-f=err]').textContent = x.j.detalle || 'No se pudo guardar.'; return; }
+    toast('Datos corregidos.'); return carga();
+  }
+});
+llenaSelects();
+if (clave) entrar(clave);
+</script>
+</body>
+</html>
